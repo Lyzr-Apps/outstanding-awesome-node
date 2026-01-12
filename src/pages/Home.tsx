@@ -31,7 +31,7 @@ import {
   FiGlobe
 } from 'react-icons/fi'
 import { IoBedOutline } from 'react-icons/io5'
-import { BsSparkles } from 'react-icons/bs'
+import { AiOutlineStar } from 'react-icons/ai'
 import { cn } from '@/lib/utils'
 
 const TRAVEL_AGENT_ID = "6964cabcc57d451439d56c0a"
@@ -252,7 +252,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <BsSparkles className="h-5 w-5 text-sky-600" />
+            <AiOutlineStar className="h-5 w-5 text-sky-600" />
             Your Trip Summary
           </SheetTitle>
           <SheetDescription>
@@ -368,7 +368,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
           {result && result.recommendations && result.recommendations.length > 0 && (
             <div className="pt-4 border-t">
               <h3 className="font-semibold mb-3 flex items-center gap-2">
-                <BsSparkles className="h-4 w-4 text-yellow-500" />
+                <AiOutlineStar className="h-4 w-4 text-yellow-500" />
                 Recommendations
               </h3>
               <ul className="space-y-2">
