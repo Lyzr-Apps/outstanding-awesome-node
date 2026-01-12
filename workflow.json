@@ -1,0 +1,69 @@
+{
+  "workflow": {
+    "name": "TripMate AI Travel Planner",
+    "description": "Single-agent conversational travel assistant that searches flights and hotels, compares options, and generates complete trip itineraries",
+    "type": "single_agent",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Trip Request",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 200
+        }
+      },
+      {
+        "id": "travel_planner_agent",
+        "type": "Agent",
+        "label": "Travel Planner Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6964cabcc57d451439d56c0a",
+        "agent_name": "Travel Planner Agent",
+        "position": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "trip_output",
+        "type": "Output",
+        "label": "Trip Itinerary",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 200
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "travel_planner_agent"
+      },
+      {
+        "source": "travel_planner_agent",
+        "target": "trip_output"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6964cabcc57d451439d56c0a",
+      "name": "Travel Planner Agent",
+      "type": "single",
+      "description": "Conversational travel assistant that understands trip requirements, searches flights and hotels via APIs, compares options, and generates complete trip itineraries with booking recommendations",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/travel_planner_agent_response.json"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-12T00:00:00Z",
+    "version": "1.0.0",
+    "total_agents": 1
+  }
+}

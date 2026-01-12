@@ -1,0 +1,14 @@
+{
+  "workflow_created": true,
+  "agents_created": true,
+  "primary_agent_id": "6964cabcc57d451439d56c0a",
+  "agent_ids": {
+    "travel_planner_agent": "6964cabcc57d451439d56c0a"
+  },
+  "response_schemas": {
+    "travel_planner_agent": "response_schemas/travel_planner_agent_response.json"
+  },
+  "workflow_type": "single_agent",
+  "total_agents": 1,
+  "status": "complete"
+}

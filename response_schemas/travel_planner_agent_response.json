@@ -1,0 +1,264 @@
+{
+  "agent_name": "Travel Planner Agent",
+  "agent_id": "6964cabcc57d451439d56c0a",
+  "agent_purpose": "custom",
+  "description": "Travel planning agent that returns comprehensive trip itineraries with flight options, hotel recommendations, day-by-day itinerary, and booking information",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "trip_summary": "string",
+      "flights": [
+        {
+          "airline": "string",
+          "flight_number": "string",
+          "departure": "string",
+          "arrival": "string",
+          "price": "string",
+          "duration": "string",
+          "stops": "string"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "string",
+          "location": "string",
+          "price_per_night": "string",
+          "total_price": "string",
+          "rating": "string",
+          "amenities": [
+            "string"
+          ]
+        }
+      ],
+      "itinerary": {
+        "day_by_day": [
+          {
+            "day": "string",
+            "activities": [
+              "string"
+            ],
+            "notes": "string"
+          }
+        ],
+        "total_budget": "string",
+        "booking_links": {
+          "flights": "string",
+          "hotels": "string"
+        }
+      },
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "trip_summary": "Great choice for a romantic getaway in Paris! I've curated an itinerary for a 5-day trip to Paris for two people in July, keeping your $3000 budget in mind.",
+      "flights": [
+        {
+          "airline": "Delta Airlines",
+          "flight_number": "DL404",
+          "departure": "Jul 10, 1:00 PM - JFK",
+          "arrival": "Jul 11, 2:15 AM - CDG",
+          "price": "$750",
+          "duration": "7h 15m",
+          "stops": "0 (Non-stop)"
+        },
+        {
+          "airline": "Delta Airlines",
+          "flight_number": "DL405",
+          "departure": "Jul 15, 4:00 PM - CDG",
+          "arrival": "Jul 15, 6:15 PM - JFK",
+          "price": "$750",
+          "duration": "8h 15m",
+          "stops": "0 (Non-stop)"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "H\u00f4tel Le Marais",
+          "location": "Rue de Rivoli, 75004 Paris",
+          "price_per_night": "$200",
+          "total_price": "$1000",
+          "rating": "4.2/5",
+          "amenities": [
+            "Free WiFi",
+            "Breakfast included",
+            "Central location"
+          ]
+        }
+      ],
+      "itinerary": {
+        "day_by_day": [
+          {
+            "day": "Day 1 - Arrival",
+            "activities": [
+              "Check into hotel",
+              "Dinner at Le Meurice",
+              "Evening walk along the Seine"
+            ],
+            "notes": "Relax and enjoy the ambiance after your flight."
+          },
+          {
+            "day": "Day 2 - Explore",
+            "activities": [
+              "Visit the Eiffel Tower",
+              "Lunch at Cafe de Paris",
+              "Louvre Museum tour"
+            ],
+            "notes": "Start your day early to beat the crowds at the Eiffel Tower."
+          },
+          {
+            "day": "Day 3 - Discover",
+            "activities": [
+              "Day trip to Versailles",
+              "Dinner at Le Cinq"
+            ],
+            "notes": "Versailles is a must-see, so dedicate a whole day for it."
+          },
+          {
+            "day": "Day 4 - Culture & Leisure",
+            "activities": [
+              "Montmartre walking tour",
+              "Lunch at local bistro",
+              "Evening at Moulin Rouge"
+            ],
+            "notes": "Enjoy the artistic vibe of Montmartre."
+          },
+          {
+            "day": "Day 5 - Departure",
+            "activities": [
+              "Morning shopping at Champs-\u00c9lys\u00e9es",
+              "Lunch at Angelina"
+            ],
+            "notes": "Check out of the hotel and head to the airport for your flight home."
+          }
+        ],
+        "total_budget": "$3000",
+        "booking_links": {
+          "flights": "https://booking.example.com/flights/delta",
+          "hotels": "https://booking.example.com/hotels/marais"
+        }
+      },
+      "recommendations": [
+        "Book attractions like the Eiffel Tower and Louvre in advance.",
+        "Consider purchasing a Paris Visite pass for unlimited public transport.",
+        "Always check for travel advisories and COVID-19 guidelines before your trip."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Travel Planner Agent",
+      "timestamp": "2023-10-12T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-12T10:20:40.643524",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "trip_summary": "Great choice for a romantic getaway in Paris! I've curated an itinerary for a 5-day trip to Paris for two people in July, keeping your $3000 budget in mind.",
+      "flights": [
+        {
+          "airline": "Delta Airlines",
+          "flight_number": "DL404",
+          "departure": "Jul 10, 1:00 PM - JFK",
+          "arrival": "Jul 11, 2:15 AM - CDG",
+          "price": "$750",
+          "duration": "7h 15m",
+          "stops": "0 (Non-stop)"
+        },
+        {
+          "airline": "Delta Airlines",
+          "flight_number": "DL405",
+          "departure": "Jul 15, 4:00 PM - CDG",
+          "arrival": "Jul 15, 6:15 PM - JFK",
+          "price": "$750",
+          "duration": "8h 15m",
+          "stops": "0 (Non-stop)"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "H\u00f4tel Le Marais",
+          "location": "Rue de Rivoli, 75004 Paris",
+          "price_per_night": "$200",
+          "total_price": "$1000",
+          "rating": "4.2/5",
+          "amenities": [
+            "Free WiFi",
+            "Breakfast included",
+            "Central location"
+          ]
+        }
+      ],
+      "itinerary": {
+        "day_by_day": [
+          {
+            "day": "Day 1 - Arrival",
+            "activities": [
+              "Check into hotel",
+              "Dinner at Le Meurice",
+              "Evening walk along the Seine"
+            ],
+            "notes": "Relax and enjoy the ambiance after your flight."
+          },
+          {
+            "day": "Day 2 - Explore",
+            "activities": [
+              "Visit the Eiffel Tower",
+              "Lunch at Cafe de Paris",
+              "Louvre Museum tour"
+            ],
+            "notes": "Start your day early to beat the crowds at the Eiffel Tower."
+          },
+          {
+            "day": "Day 3 - Discover",
+            "activities": [
+              "Day trip to Versailles",
+              "Dinner at Le Cinq"
+            ],
+            "notes": "Versailles is a must-see, so dedicate a whole day for it."
+          },
+          {
+            "day": "Day 4 - Culture & Leisure",
+            "activities": [
+              "Montmartre walking tour",
+              "Lunch at local bistro",
+              "Evening at Moulin Rouge"
+            ],
+            "notes": "Enjoy the artistic vibe of Montmartre."
+          },
+          {
+            "day": "Day 5 - Departure",
+            "activities": [
+              "Morning shopping at Champs-\u00c9lys\u00e9es",
+              "Lunch at Angelina"
+            ],
+            "notes": "Check out of the hotel and head to the airport for your flight home."
+          }
+        ],
+        "total_budget": "$3000",
+        "booking_links": {
+          "flights": "https://booking.example.com/flights/delta",
+          "hotels": "https://booking.example.com/hotels/marais"
+        }
+      },
+      "recommendations": [
+        "Book attractions like the Eiffel Tower and Louvre in advance.",
+        "Consider purchasing a Paris Visite pass for unlimited public transport.",
+        "Always check for travel advisories and COVID-19 guidelines before your trip."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Travel Planner Agent",
+      "timestamp": "2023-10-12T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}
