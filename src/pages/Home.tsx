@@ -82,6 +82,7 @@ interface Message {
   role: 'user' | 'agent'
   content: string
   timestamp: Date
+  data?: TravelResult
 }
 
 interface TripSelection {
@@ -391,7 +392,7 @@ export default function Home() {
     {
       id: '1',
       role: 'agent',
-      content: 'Welcome to TripMate AI! Describe your dream trip and I\'ll help you plan every detail - flights, hotels, and a complete itinerary.',
+      content: 'Welcome to TripMate AI! I\'m your personal travel assistant.\n\nTell me about your trip and I\'ll help you plan:\n• Flight options with prices and schedules\n• Hotel recommendations that match your budget\n• Day-by-day itinerary with activities\n• Travel tips and recommendations\n\nJust describe where you want to go, when, and your budget!',
       timestamp: new Date()
     }
   ])
@@ -438,7 +439,8 @@ export default function Home() {
           id: (Date.now() + 1).toString(),
           role: 'agent',
           content: agentData.trip_summary || 'I\'ve found some great options for your trip!',
-          timestamp: new Date()
+          timestamp: new Date(),
+          data: agentData
         }
 
         setMessages(prev => [...prev, agentMessage])
@@ -518,15 +520,141 @@ export default function Home() {
                   )}
                   <div
                     className={cn(
-                      "rounded-lg px-4 py-2 max-w-[80%]",
+                      "rounded-lg px-4 py-2",
                       message.role === 'user'
-                        ? 'bg-sky-600 text-white'
-                        : 'bg-white border border-gray-200 text-gray-900'
+                        ? 'bg-sky-600 text-white max-w-[80%]'
+                        : 'bg-white border border-gray-200 text-gray-900 max-w-[85%]'
                     )}
                   >
-                    <p className="text-sm">{message.content}</p>
+                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+
+                    {message.role === 'agent' && message.data && (
+                      <div className="mt-4 space-y-4">
+                        {message.data.flights && message.data.flights.length > 0 && (
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-sky-700">
+                              <Plane className="h-4 w-4" />
+                              Flight Options ({message.data.flights.length})
+                            </div>
+                            <div className="space-y-2">
+                              {message.data.flights.map((flight, idx) => (
+                                <div key={idx} className="bg-sky-50 rounded-lg p-3 text-xs space-y-2 border border-sky-100">
+                                  <div className="flex items-center justify-between">
+                                    <div className="font-semibold text-gray-900">{flight.airline}</div>
+                                    <Badge className="bg-sky-600 text-white">{flight.price}</Badge>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 text-gray-600">
+                                    <div className="flex items-center gap-1">
+                                      <MapPin className="h-3 w-3" />
+                                      <span>{flight.departure}</span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                      <MapPin className="h-3 w-3" />
+                                      <span>{flight.arrival}</span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                      <Clock className="h-3 w-3" />
+                                      <span>{flight.duration}</span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                      <Globe className="h-3 w-3" />
+                                      <span>{flight.stops}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {message.data.hotels && message.data.hotels.length > 0 && (
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-orange-700">
+                              <Bed className="h-4 w-4" />
+                              Hotel Options ({message.data.hotels.length})
+                            </div>
+                            <div className="space-y-2">
+                              {message.data.hotels.map((hotel, idx) => (
+                                <div key={idx} className="bg-orange-50 rounded-lg p-3 text-xs space-y-2 border border-orange-100">
+                                  <div className="flex items-center justify-between">
+                                    <div>
+                                      <div className="font-semibold text-gray-900">{hotel.name}</div>
+                                      <div className="flex items-center gap-1 mt-1">
+                                        {Array.from({ length: Math.floor(parseFloat(hotel.rating)) }).map((_, i) => (
+                                          <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                                        ))}
+                                        <span className="text-gray-600 ml-1">{hotel.rating}</span>
+                                      </div>
+                                    </div>
+                                    <Badge className="bg-orange-600 text-white">{hotel.price_per_night}/night</Badge>
+                                  </div>
+                                  <div className="flex items-center gap-1 text-gray-600">
+                                    <MapPin className="h-3 w-3" />
+                                    <span>{hotel.location}</span>
+                                  </div>
+                                  <div className="text-gray-600">
+                                    Total: <span className="font-semibold">{hotel.total_price}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {message.data.itinerary && message.data.itinerary.day_by_day && message.data.itinerary.day_by_day.length > 0 && (
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                              <Calendar className="h-4 w-4" />
+                              Day-by-Day Itinerary
+                            </div>
+                            <div className="space-y-2">
+                              {message.data.itinerary.day_by_day.map((day, idx) => (
+                                <div key={idx} className="bg-gray-50 rounded-lg p-3 text-xs border border-gray-200">
+                                  <div className="font-semibold text-gray-900 mb-2">{day.day}</div>
+                                  <ul className="space-y-1 text-gray-600">
+                                    {day.activities.map((activity, i) => (
+                                      <li key={i} className="flex items-start gap-2">
+                                        <ChevronRight className="h-3 w-3 mt-0.5 flex-shrink-0" />
+                                        <span>{activity}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {message.data.recommendations && message.data.recommendations.length > 0 && (
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                              <Star className="h-4 w-4" />
+                              Travel Tips
+                            </div>
+                            <ul className="space-y-1 text-xs text-gray-600">
+                              {message.data.recommendations.map((rec, idx) => (
+                                <li key={idx} className="flex items-start gap-2">
+                                  <Check className="h-3 w-3 mt-0.5 flex-shrink-0 text-green-600" />
+                                  <span>{rec}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {message.data.itinerary && message.data.itinerary.total_budget && (
+                          <div className="pt-2 border-t border-gray-200">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="font-semibold text-gray-700">Estimated Total Budget:</span>
+                              <Badge className="bg-green-600 text-white">{message.data.itinerary.total_budget}</Badge>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <p className={cn(
-                      "text-xs mt-1",
+                      "text-xs mt-2",
                       message.role === 'user' ? 'text-sky-100' : 'text-gray-400'
                     )}>
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
