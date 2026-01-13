@@ -12,26 +12,25 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import {
-  FiPlane,
-  FiMapPin,
-  FiCalendar,
-  FiSend,
-  FiLoader,
-  FiShoppingBag,
-  FiStar,
-  FiWifi,
-  FiCoffee,
-  FiClock,
-  FiCheck,
-  FiMenu,
-  FiX,
-  FiDollarSign,
-  FiChevronRight,
-  FiUser,
-  FiGlobe
-} from 'react-icons/fi'
-import { IoBedOutline } from 'react-icons/io5'
-import { AiOutlineStar } from 'react-icons/ai'
+  Plane,
+  MapPin,
+  Calendar,
+  Send,
+  Loader2,
+  ShoppingBag,
+  Star,
+  Wifi,
+  Coffee,
+  Clock,
+  Check,
+  Menu,
+  X,
+  DollarSign,
+  ChevronRight,
+  User,
+  Globe,
+  Bed
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const TRAVEL_AGENT_ID = "6964cabcc57d451439d56c0a"
@@ -97,7 +96,7 @@ function FlightCard({ flight, onSelect, isSelected }: { flight: FlightData; onSe
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center">
-              <FiPlane className="h-5 w-5 text-sky-600" />
+              <Plane className="h-5 w-5 text-sky-600" />
             </div>
             <div>
               <CardTitle className="text-base">{flight.airline}</CardTitle>
@@ -112,22 +111,22 @@ function FlightCard({ flight, onSelect, isSelected }: { flight: FlightData; onSe
       <CardContent className="space-y-3">
         <div className="space-y-2 text-sm">
           <div className="flex items-center gap-2">
-            <FiMapPin className="h-4 w-4 text-gray-400" />
+            <MapPin className="h-4 w-4 text-gray-400" />
             <span className="text-gray-600">Departure:</span>
             <span className="font-medium">{flight.departure}</span>
           </div>
           <div className="flex items-center gap-2">
-            <FiMapPin className="h-4 w-4 text-gray-400" />
+            <MapPin className="h-4 w-4 text-gray-400" />
             <span className="text-gray-600">Arrival:</span>
             <span className="font-medium">{flight.arrival}</span>
           </div>
           <div className="flex items-center gap-2">
-            <FiClock className="h-4 w-4 text-gray-400" />
+            <Clock className="h-4 w-4 text-gray-400" />
             <span className="text-gray-600">Duration:</span>
             <span className="font-medium">{flight.duration}</span>
           </div>
           <div className="flex items-center gap-2">
-            <FiGlobe className="h-4 w-4 text-gray-400" />
+            <Globe className="h-4 w-4 text-gray-400" />
             <span className="text-gray-600">Stops:</span>
             <span className="font-medium">{flight.stops}</span>
           </div>
@@ -143,7 +142,7 @@ function FlightCard({ flight, onSelect, isSelected }: { flight: FlightData; onSe
         >
           {isSelected ? (
             <div className="flex items-center gap-2">
-              <FiCheck className="h-4 w-4" />
+              <Check className="h-4 w-4" />
               Selected
             </div>
           ) : (
@@ -166,7 +165,7 @@ function HotelCard({ hotel, onSelect, isSelected }: { hotel: HotelData; onSelect
           <div>
             <CardTitle className="text-base">{hotel.name}</CardTitle>
             <CardDescription className="text-xs flex items-center gap-1 mt-1">
-              <FiMapPin className="h-3 w-3" />
+              <MapPin className="h-3 w-3" />
               {hotel.location}
             </CardDescription>
           </div>
@@ -178,7 +177,7 @@ function HotelCard({ hotel, onSelect, isSelected }: { hotel: HotelData; onSelect
       <CardContent className="space-y-3">
         <div className="flex items-center gap-1">
           {Array.from({ length: stars }).map((_, i) => (
-            <FiStar key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+            <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
           ))}
           <span className="text-sm text-gray-600 ml-1">{hotel.rating}</span>
         </div>
@@ -186,8 +185,8 @@ function HotelCard({ hotel, onSelect, isSelected }: { hotel: HotelData; onSelect
         <div className="flex flex-wrap gap-2">
           {hotel.amenities.slice(0, 3).map((amenity, i) => (
             <Badge key={i} variant="outline" className="text-xs flex items-center gap-1">
-              {amenity === 'Free WiFi' && <FiWifi className="h-3 w-3" />}
-              {amenity === 'Breakfast included' && <FiCoffee className="h-3 w-3" />}
+              {amenity === 'Free WiFi' && <Wifi className="h-3 w-3" />}
+              {amenity === 'Breakfast included' && <Coffee className="h-3 w-3" />}
               {amenity}
             </Badge>
           ))}
@@ -208,7 +207,7 @@ function HotelCard({ hotel, onSelect, isSelected }: { hotel: HotelData; onSelect
         >
           {isSelected ? (
             <div className="flex items-center gap-2">
-              <FiCheck className="h-4 w-4" />
+              <Check className="h-4 w-4" />
               Selected
             </div>
           ) : (
@@ -240,7 +239,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
     <Sheet>
       <SheetTrigger asChild>
         <Button variant="outline" size="sm" className="relative">
-          <FiShoppingBag className="h-4 w-4 mr-2" />
+          <ShoppingBag className="h-4 w-4 mr-2" />
           Trip Summary
           {itemCount > 0 && (
             <Badge className="ml-2 h-5 w-5 p-0 flex items-center justify-center bg-sky-600">
@@ -252,7 +251,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
       <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <AiOutlineStar className="h-5 w-5 text-sky-600" />
+            <Star className="h-5 w-5 text-sky-600" />
             Your Trip Summary
           </SheetTitle>
           <SheetDescription>
@@ -264,7 +263,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
           {result && (
             <div className="p-4 bg-sky-50 rounded-lg">
               <div className="flex items-center gap-2 mb-2">
-                <FiMapPin className="h-4 w-4 text-sky-600" />
+                <MapPin className="h-4 w-4 text-sky-600" />
                 <h3 className="font-semibold text-sky-900">Trip Details</h3>
               </div>
               <p className="text-sm text-gray-700">{result.trip_summary}</p>
@@ -274,7 +273,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
           {selection.flight ? (
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <FiPlane className="h-4 w-4 text-sky-600" />
+                <Plane className="h-4 w-4 text-sky-600" />
                 <h3 className="font-semibold">Selected Flight</h3>
               </div>
               <Card>
@@ -291,7 +290,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
             </div>
           ) : (
             <Alert>
-              <FiPlane className="h-4 w-4" />
+              <Plane className="h-4 w-4" />
               <AlertDescription>No flight selected yet</AlertDescription>
             </Alert>
           )}
@@ -299,14 +298,14 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
           {selection.hotel ? (
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <IoBedOutline className="h-4 w-4 text-orange-600" />
+                <Bed className="h-4 w-4 text-orange-600" />
                 <h3 className="font-semibold">Selected Hotel</h3>
               </div>
               <Card>
                 <CardContent className="pt-4 space-y-2 text-sm">
                   <div className="font-semibold">{selection.hotel.name}</div>
                   <div className="text-gray-600 flex items-center gap-1">
-                    <FiMapPin className="h-3 w-3" />
+                    <MapPin className="h-3 w-3" />
                     {selection.hotel.location}
                   </div>
                   <div className="text-gray-600">{selection.hotel.rating} rating</div>
@@ -319,7 +318,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
             </div>
           ) : (
             <Alert>
-              <IoBedOutline className="h-4 w-4" />
+              <Bed className="h-4 w-4" />
               <AlertDescription>No hotel selected yet</AlertDescription>
             </Alert>
           )}
@@ -329,7 +328,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
               <Separator />
               <div className="space-y-3">
                 <h3 className="font-semibold flex items-center gap-2">
-                  <FiDollarSign className="h-4 w-4 text-gray-600" />
+                  <DollarSign className="h-4 w-4 text-gray-600" />
                   Cost Breakdown
                 </h3>
                 <div className="space-y-2 text-sm">
@@ -356,7 +355,7 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
               <div className="space-y-2 pt-4">
                 <Button className="w-full bg-sky-600 hover:bg-sky-700">
                   Proceed to Booking
-                  <FiChevronRight className="h-4 w-4 ml-2" />
+                  <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
                 <Button variant="outline" className="w-full">
                   Modify Trip
@@ -368,13 +367,13 @@ function TripSummaryDrawer({ selection, result }: { selection: TripSelection; re
           {result && result.recommendations && result.recommendations.length > 0 && (
             <div className="pt-4 border-t">
               <h3 className="font-semibold mb-3 flex items-center gap-2">
-                <AiOutlineStar className="h-4 w-4 text-yellow-500" />
+                <Star className="h-4 w-4 text-yellow-500" />
                 Recommendations
               </h3>
               <ul className="space-y-2">
                 {result.recommendations.map((rec, i) => (
                   <li key={i} className="text-sm text-gray-600 flex gap-2">
-                    <FiCheck className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                    <Check className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
                     <span>{rec}</span>
                   </li>
                 ))}
@@ -479,7 +478,7 @@ export default function Home() {
       <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 bg-gradient-to-br from-sky-500 to-orange-500 rounded-lg flex items-center justify-center">
-            <FiPlane className="h-6 w-6 text-white" />
+            <Plane className="h-6 w-6 text-white" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-gray-900">TripMate AI</h1>
@@ -491,11 +490,11 @@ export default function Home() {
           <TripSummaryDrawer selection={selection} result={result} />
 
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
 
           <Button variant="ghost" size="icon" className="hidden lg:flex">
-            <FiUser className="h-5 w-5" />
+            <User className="h-5 w-5" />
           </Button>
         </div>
       </header>
@@ -536,7 +535,7 @@ export default function Home() {
                   {message.role === 'user' && (
                     <Avatar className="h-8 w-8 bg-gray-200">
                       <AvatarFallback className="text-gray-600 text-xs">
-                        <FiUser className="h-4 w-4" />
+                        <User className="h-4 w-4" />
                       </AvatarFallback>
                     </Avatar>
                   )}
@@ -549,7 +548,7 @@ export default function Home() {
                   </Avatar>
                   <div className="bg-white border border-gray-200 rounded-lg px-4 py-2">
                     <div className="flex items-center gap-2">
-                      <FiLoader className="h-4 w-4 animate-spin text-sky-600" />
+                      <Loader2 className="h-4 w-4 animate-spin text-sky-600" />
                       <span className="text-sm text-gray-600">Planning your trip...</span>
                     </div>
                   </div>
@@ -575,7 +574,7 @@ export default function Home() {
                 onClick={() => handleQuickAction('Find me flights to Paris for 2 people')}
                 className="whitespace-nowrap flex items-center gap-1"
               >
-                <FiPlane className="h-3 w-3" />
+                <Plane className="h-3 w-3" />
                 Search Flights
               </Button>
               <Button
@@ -584,7 +583,7 @@ export default function Home() {
                 onClick={() => handleQuickAction('Find hotels in Paris with breakfast included')}
                 className="whitespace-nowrap flex items-center gap-1"
               >
-                <IoBedOutline className="h-3 w-3" />
+                <Bed className="h-3 w-3" />
                 Find Hotels
               </Button>
               <Button
@@ -593,7 +592,7 @@ export default function Home() {
                 onClick={() => handleQuickAction('Plan a 5-day trip to Paris for 2 people, budget $3000')}
                 className="whitespace-nowrap flex items-center gap-1"
               >
-                <FiCalendar className="h-3 w-3" />
+                <Calendar className="h-3 w-3" />
                 Complete Trip
               </Button>
             </div>
@@ -615,9 +614,9 @@ export default function Home() {
                 className="bg-sky-600 hover:bg-sky-700"
               >
                 {loading ? (
-                  <FiLoader className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <FiSend className="h-4 w-4" />
+                  <Send className="h-4 w-4" />
                 )}
               </Button>
             </div>
@@ -629,14 +628,14 @@ export default function Home() {
             <div className="p-4 border-b border-gray-200 flex items-center justify-between">
               <h2 className="font-semibold text-gray-900">Results</h2>
               <Button variant="ghost" size="icon" onClick={() => setShowResults(false)}>
-                <FiX className="h-4 w-4" />
+                <X className="h-4 w-4" />
               </Button>
             </div>
 
             <Tabs defaultValue="flights" className="flex-1 flex flex-col">
               <TabsList className="mx-4 mt-2">
                 <TabsTrigger value="flights" className="flex-1">
-                  <FiPlane className="h-4 w-4 mr-2" />
+                  <Plane className="h-4 w-4 mr-2" />
                   Flights
                   {result.flights && result.flights.length > 0 && (
                     <Badge className="ml-2 bg-sky-100 text-sky-700 hover:bg-sky-100">
@@ -645,7 +644,7 @@ export default function Home() {
                   )}
                 </TabsTrigger>
                 <TabsTrigger value="hotels" className="flex-1">
-                  <IoBedOutline className="h-4 w-4 mr-2" />
+                  <Bed className="h-4 w-4 mr-2" />
                   Hotels
                   {result.hotels && result.hotels.length > 0 && (
                     <Badge className="ml-2 bg-orange-100 text-orange-700 hover:bg-orange-100">
@@ -654,7 +653,7 @@ export default function Home() {
                   )}
                 </TabsTrigger>
                 <TabsTrigger value="itinerary" className="flex-1">
-                  <FiCalendar className="h-4 w-4 mr-2" />
+                  <Calendar className="h-4 w-4 mr-2" />
                   Plan
                 </TabsTrigger>
               </TabsList>
@@ -709,7 +708,7 @@ export default function Home() {
                           <Card key={index}>
                             <CardHeader className="pb-3">
                               <CardTitle className="text-sm flex items-center gap-2">
-                                <FiCalendar className="h-4 w-4 text-sky-600" />
+                                <Calendar className="h-4 w-4 text-sky-600" />
                                 {day.day}
                               </CardTitle>
                             </CardHeader>
@@ -717,7 +716,7 @@ export default function Home() {
                               <ul className="space-y-1">
                                 {day.activities.map((activity, i) => (
                                   <li key={i} className="text-sm flex gap-2">
-                                    <FiCheck className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                                    <Check className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
                                     <span className="text-gray-700">{activity}</span>
                                   </li>
                                 ))}
@@ -751,15 +750,15 @@ export default function Home() {
             <Tabs defaultValue="flights" className="mt-4">
               <TabsList className="w-full">
                 <TabsTrigger value="flights" className="flex-1">
-                  <FiPlane className="h-4 w-4 mr-1" />
+                  <Plane className="h-4 w-4 mr-1" />
                   Flights
                 </TabsTrigger>
                 <TabsTrigger value="hotels" className="flex-1">
-                  <IoBedOutline className="h-4 w-4 mr-1" />
+                  <Bed className="h-4 w-4 mr-1" />
                   Hotels
                 </TabsTrigger>
                 <TabsTrigger value="itinerary" className="flex-1">
-                  <FiCalendar className="h-4 w-4 mr-1" />
+                  <Calendar className="h-4 w-4 mr-1" />
                   Plan
                 </TabsTrigger>
               </TabsList>
@@ -820,7 +819,7 @@ export default function Home() {
                           <Card key={index}>
                             <CardHeader className="pb-3">
                               <CardTitle className="text-sm flex items-center gap-2">
-                                <FiCalendar className="h-4 w-4 text-sky-600" />
+                                <Calendar className="h-4 w-4 text-sky-600" />
                                 {day.day}
                               </CardTitle>
                             </CardHeader>
@@ -828,7 +827,7 @@ export default function Home() {
                               <ul className="space-y-1">
                                 {day.activities.map((activity, i) => (
                                   <li key={i} className="text-sm flex gap-2">
-                                    <FiCheck className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                                    <Check className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
                                     <span className="text-gray-700">{activity}</span>
                                   </li>
                                 ))}
